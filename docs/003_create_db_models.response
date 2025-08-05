@@ -1,0 +1,275 @@
+{
+    "models": [
+        {
+            "classname": "Animal",
+            "code": "class Animal(Base):\n    __tablename__ = 'animal'\n    \n    Id = Column(Integer, primary_key=True, autoincrement=True)\n    Name = Column(String)\n    Species = Column(String)\n    BirthDate = Column(Date)\n    HabitatId = Column(Integer, ForeignKey('habitat.id'))\n    ZookeeperId = Column(Integer, ForeignKey('zookeeper.id'))",
+            "description": "Represents animals in the zoo with basic attributes",
+            "name": "Animal"
+        },
+        {
+            "classname": "Zookeeper",
+            "code": "class Zookeeper(Base):\n    __tablename__ = 'zookeeper'\n    \n    Id = Column(Integer, primary_key=True, autoincrement=True)\n    Name = Column(String)\n    EmploymentDate = Column(Date)\n    PhoneNumber = Column(String)",
+            "description": "Represents the zookeepers working at the zoo",
+            "name": "Zookeeper"
+        },
+        {
+            "classname": "Habitat",
+            "code": "class Habitat(Base):\n    __tablename__ = 'habitat'\n    \n    Id = Column(Integer, primary_key=True, autoincrement=True)\n    Name = Column(String)\n    Type = Column(String)\n    Location = Column(String)",
+            "description": "Represents the various habitats in the zoo",
+            "name": "Habitat"
+        },
+        {
+            "classname": "Feed",
+            "code": "class Feed(Base):\n    __tablename__ = 'feed'\n    \n    Id = Column(Integer, primary_key=True, autoincrement=True)\n    Name = Column(String)\n    Type = Column(String)",
+            "description": "Represents the various types of feed available for animals",
+            "name": "Feed"
+        },
+        {
+            "classname": "FeedingSchedule",
+            "code": "class FeedingSchedule(Base):\n    __tablename__ = 'feeding_schedule'\n    \n    Id = Column(Integer, primary_key=True, autoincrement=True)\n    AnimalId = Column(Integer, ForeignKey('animal.id'))\n    FeedId = Column(Integer, ForeignKey('feed.id'))\n    Time = Column(DateTime)",
+            "description": "Links animals to feeding times and feed types",
+            "name": "FeedingSchedule"
+        },
+        {
+            "classname": "Veterinarian",
+            "code": "class Veterinarian(Base):\n    __tablename__ = 'veterinarian'\n    \n    Id = Column(Integer, primary_key=True, autoincrement=True)\n    Name = Column(String)\n    Specialty = Column(String)",
+            "description": "Represents veterinarians assigned to the zoo",
+            "name": "Veterinarian"
+        },
+        {
+            "classname": "Visit",
+            "code": "class Visit(Base):\n    __tablename__ = 'visit'\n    \n    Id = Column(Integer, primary_key=True, autoincrement=True)\n    Date = Column(Date)\n    AnimalId = Column(Integer, ForeignKey('animal.id'))\n    VeterinarianId = Column(Integer, ForeignKey('veterinarian.id'))",
+            "description": "Tracks veterinarian visits for animals",
+            "name": "Visit"
+        },
+        {
+            "classname": "Ticket",
+            "code": "class Ticket(Base):\n    __tablename__ = 'ticket'\n    \n    Id = Column(Integer, primary_key=True, autoincrement=True)\n    VisitorName = Column(String)\n    PurchaseDate = Column(Date)\n    ValidityStartDate = Column(Date)\n    ValidityEndDate = Column(Date)",
+            "description": "Represents tickets purchased by visitors",
+            "name": "Ticket"
+        },
+        {
+            "classname": "Visitor",
+            "code": "class Visitor(Base):\n    __tablename__ = 'visitor'\n    \n    Id = Column(Integer, primary_key=True, autoincrement=True)\n    Name = Column(String)\n    Age = Column(Integer)\n    TicketId = Column(Integer, ForeignKey('ticket.id'))",
+            "description": "Represents visitors to the zoo",
+            "name": "Visitor"
+        },
+        {
+            "classname": "Exhibit",
+            "code": "class Exhibit(Base):\n    __tablename__ = 'exhibit'\n    \n    Id = Column(Integer, primary_key=True, autoincrement=True)\n    Name = Column(String)\n    Theme = Column(String)\n    OpenDate = Column(Date)\n    HabitatId = Column(Integer, ForeignKey('habitat.id'))",
+            "description": "Represents different exhibitions within the zoo",
+            "name": "Exhibit"
+        },
+        {
+            "classname": "Sponsorship",
+            "code": "class Sponsorship(Base):\n    __tablename__ = 'sponsorship'\n    \n    Id = Column(Integer, primary_key=True, autoincrement=True)\n    CompanyName = Column(String)\n    Amount = Column(DECIMAL)\n    AnimalId = Column(Integer, ForeignKey('animal.id'))",
+            "description": "Defines sponsorships for animals by companies",
+            "name": "Sponsorship"
+        },
+        {
+            "classname": "Employee",
+            "code": "class Employee(Base):\n    __tablename__ = 'employee'\n    \n    Id = Column(Integer, primary_key=True, autoincrement=True)\n    Name = Column(String)\n    Department = Column(String)\n    JoinDate = Column(Date)",
+            "description": "Represents zoo employees not categorized as zookeepers",
+            "name": "Employee"
+        }
+    ],
+    "rules": [],
+    "graphics": [],
+    "test_data": "Create 4 test data rows for each table with initial values considering all necessary fields.",
+    "test_data_rows": [
+        {
+            "test_data_row_variable": "animal_1",
+            "code": "animal_1 = Animal(Name=\"Lion A\", Species=\"Lion\", BirthDate=date(2015, 6, 3), HabitatId=1, ZookeeperId=1)"
+        },
+        {
+            "test_data_row_variable": "animal_2",
+            "code": "animal_2 = Animal(Name=\"Tiger B\", Species=\"Tiger\", BirthDate=date(2014, 8, 1), HabitatId=2, ZookeeperId=2)"
+        },
+        {
+            "test_data_row_variable": "animal_3",
+            "code": "animal_3 = Animal(Name=\"Panda C\", Species=\"Panda\", BirthDate=date(2016, 3, 15), HabitatId=3, ZookeeperId=3)"
+        },
+        {
+            "test_data_row_variable": "animal_4",
+            "code": "animal_4 = Animal(Name=\"Elephant D\", Species=\"Elephant\", BirthDate=date(2013, 1, 22), HabitatId=4, ZookeeperId=4)"
+        },
+        {
+            "test_data_row_variable": "zookeeper_1",
+            "code": "zookeeper_1 = Zookeeper(Name=\"John Doe\", EmploymentDate=date(2010, 5, 12), PhoneNumber=\"123-456-7890\")"
+        },
+        {
+            "test_data_row_variable": "zookeeper_2",
+            "code": "zookeeper_2 = Zookeeper(Name=\"Jane Smith\", EmploymentDate=date(2012, 7, 19), PhoneNumber=\"321-654-0987\")"
+        },
+        {
+            "test_data_row_variable": "zookeeper_3",
+            "code": "zookeeper_3 = Zookeeper(Name=\"Emily Evans\", EmploymentDate=date(2015, 11, 2), PhoneNumber=\"213-546-8790\")"
+        },
+        {
+            "test_data_row_variable": "zookeeper_4",
+            "code": "zookeeper_4 = Zookeeper(Name=\"Michael Brown\", EmploymentDate=date(2017, 4, 6), PhoneNumber=\"321-987-6543\")"
+        },
+        {
+            "test_data_row_variable": "habitat_1",
+            "code": "habitat_1 = Habitat(Name=\"Savannah\", Type=\"Outdoor\", Location=\"Zone A\")"
+        },
+        {
+            "test_data_row_variable": "habitat_2",
+            "code": "habitat_2 = Habitat(Name=\"Jungle\", Type=\"Indoor\", Location=\"Zone B\")"
+        },
+        {
+            "test_data_row_variable": "habitat_3",
+            "code": "habitat_3 = Habitat(Name=\"Arctic\", Type=\"Climate Controlled\", Location=\"Zone C\")"
+        },
+        {
+            "test_data_row_variable": "habitat_4",
+            "code": "habitat_4 = Habitat(Name=\"Wetlands\", Type=\"Outdoor\", Location=\"Zone D\")"
+        },
+        {
+            "test_data_row_variable": "feed_1",
+            "code": "feed_1 = Feed(Name=\"Beef\", Type=\"Carnivore\")"
+        },
+        {
+            "test_data_row_variable": "feed_2",
+            "code": "feed_2 = Feed(Name=\"Bamboo\", Type=\"Herbivore\")"
+        },
+        {
+            "test_data_row_variable": "feed_3",
+            "code": "feed_3 = Feed(Name=\"Fruits\", Type=\"Omnivore\")"
+        },
+        {
+            "test_data_row_variable": "feed_4",
+            "code": "feed_4 = Feed(Name=\"Grains\", Type=\"Herbivore\")"
+        },
+        {
+            "test_data_row_variable": "feeding_schedule_1",
+            "code": "feeding_schedule_1 = FeedingSchedule(AnimalId=1, FeedId=1, Time=datetime(2023, 11, 12, 10, 30))"
+        },
+        {
+            "test_data_row_variable": "feeding_schedule_2",
+            "code": "feeding_schedule_2 = FeedingSchedule(AnimalId=2, FeedId=2, Time=datetime(2023, 11, 12, 14, 0))"
+        },
+        {
+            "test_data_row_variable": "feeding_schedule_3",
+            "code": "feeding_schedule_3 = FeedingSchedule(AnimalId=3, FeedId=3, Time=datetime(2023, 11, 12, 9, 30))"
+        },
+        {
+            "test_data_row_variable": "feeding_schedule_4",
+            "code": "feeding_schedule_4 = FeedingSchedule(AnimalId=4, FeedId=4, Time=datetime(2023, 11, 13, 11, 45))"
+        },
+        {
+            "test_data_row_variable": "veterinarian_1",
+            "code": "veterinarian_1 = Veterinarian(Name=\"Dr. White\", Specialty=\"Exotic Animals\")"
+        },
+        {
+            "test_data_row_variable": "veterinarian_2",
+            "code": "veterinarian_2 = Veterinarian(Name=\"Dr. Green\", Specialty=\"Mammals\")"
+        },
+        {
+            "test_data_row_variable": "veterinarian_3",
+            "code": "veterinarian_3 = Veterinarian(Name=\"Dr. Blue\", Specialty=\"Birds\")"
+        },
+        {
+            "test_data_row_variable": "veterinarian_4",
+            "code": "veterinarian_4 = Veterinarian(Name=\"Dr. Black\", Specialty=\"Reptiles\")"
+        },
+        {
+            "test_data_row_variable": "visit_1",
+            "code": "visit_1 = Visit(Date=date(2023, 11, 10), AnimalId=1, VeterinarianId=1)"
+        },
+        {
+            "test_data_row_variable": "visit_2",
+            "code": "visit_2 = Visit(Date=date(2023, 11, 11), AnimalId=2, VeterinarianId=2)"
+        },
+        {
+            "test_data_row_variable": "visit_3",
+            "code": "visit_3 = Visit(Date=date(2023, 11, 12), AnimalId=3, VeterinarianId=3)"
+        },
+        {
+            "test_data_row_variable": "visit_4",
+            "code": "visit_4 = Visit(Date=date(2023, 11, 13), AnimalId=4, VeterinarianId=4)"
+        },
+        {
+            "test_data_row_variable": "ticket_1",
+            "code": "ticket_1 = Ticket(VisitorName=\"Visitor One\", PurchaseDate=date(2023, 11, 1), ValidityStartDate=date(2023, 11, 5), ValidityEndDate=date(2023, 11, 15))"
+        },
+        {
+            "test_data_row_variable": "ticket_2",
+            "code": "ticket_2 = Ticket(VisitorName=\"Visitor Two\", PurchaseDate=date(2023, 11, 2), ValidityStartDate=date(2023, 11, 6), ValidityEndDate=date(2023, 11, 15))"
+        },
+        {
+            "test_data_row_variable": "ticket_3",
+            "code": "ticket_3 = Ticket(VisitorName=\"Visitor Three\", PurchaseDate=date(2023, 11, 3), ValidityStartDate=date(2023, 11, 7), ValidityEndDate=date(2023, 11, 15))"
+        },
+        {
+            "test_data_row_variable": "ticket_4",
+            "code": "ticket_4 = Ticket(VisitorName=\"Visitor Four\", PurchaseDate=date(2023, 11, 4), ValidityStartDate=date(2023, 11, 8), ValidityEndDate=date(2023, 11, 15))"
+        },
+        {
+            "test_data_row_variable": "visitor_1",
+            "code": "visitor_1 = Visitor(Name=\"Alice\", Age=34, TicketId=1)"
+        },
+        {
+            "test_data_row_variable": "visitor_2",
+            "code": "visitor_2 = Visitor(Name=\"Bob\", Age=45, TicketId=2)"
+        },
+        {
+            "test_data_row_variable": "visitor_3",
+            "code": "visitor_3 = Visitor(Name=\"Charlie\", Age=29, TicketId=3)"
+        },
+        {
+            "test_data_row_variable": "visitor_4",
+            "code": "visitor_4 = Visitor(Name=\"David\", Age=21, TicketId=4)"
+        },
+        {
+            "test_data_row_variable": "exhibit_1",
+            "code": "exhibit_1 = Exhibit(Name=\"African Safari\", Theme=\"Savannah Animals\", OpenDate=date(2023, 5, 1), HabitatId=1)"
+        },
+        {
+            "test_data_row_variable": "exhibit_2",
+            "code": "exhibit_2 = Exhibit(Name=\"Rainforest Adventure\", Theme=\"Jungle Animals\", OpenDate=date(2023, 6, 12), HabitatId=2)"
+        },
+        {
+            "test_data_row_variable": "exhibit_3",
+            "code": "exhibit_3 = Exhibit(Name=\"Polar Plunge\", Theme=\"Artic Animals\", OpenDate=date(2023, 7, 20), HabitatId=3)"
+        },
+        {
+            "test_data_row_variable": "exhibit_4",
+            "code": "exhibit_4 = Exhibit(Name=\"Wetland Wonders\", Theme=\"Wetlands Animals\", OpenDate=date(2023, 8, 15), HabitatId=4)"
+        },
+        {
+            "test_data_row_variable": "sponsorship_1",
+            "code": "sponsorship_1 = Sponsorship(CompanyName=\"XYZ Corp\", Amount=Decimal('5000.00'), AnimalId=1)"
+        },
+        {
+            "test_data_row_variable": "sponsorship_2",
+            "code": "sponsorship_2 = Sponsorship(CompanyName=\"ABC Inc\", Amount=Decimal('3000.00'), AnimalId=2)"
+        },
+        {
+            "test_data_row_variable": "sponsorship_3",
+            "code": "sponsorship_3 = Sponsorship(CompanyName=\"DEF Ltd\", Amount=Decimal('4500.00'), AnimalId=3)"
+        },
+        {
+            "test_data_row_variable": "sponsorship_4",
+            "code": "sponsorship_4 = Sponsorship(CompanyName=\"GHI LLC\", Amount=Decimal('6000.00'), AnimalId=4)"
+        },
+        {
+            "test_data_row_variable": "employee_1",
+            "code": "employee_1 = Employee(Name=\"William Anderson\", Department=\"Maintenance\", JoinDate=date(2015, 3, 14))"
+        },
+        {
+            "test_data_row_variable": "employee_2",
+            "code": "employee_2 = Employee(Name=\"Patricia Robinson\", Department=\"Security\", JoinDate=date(2017, 6, 21))"
+        },
+        {
+            "test_data_row_variable": "employee_3",
+            "code": "employee_3 = Employee(Name=\"Dorothy Martinez\", Department=\"Concessions\", JoinDate=date(2018, 10, 8))"
+        },
+        {
+            "test_data_row_variable": "employee_4",
+            "code": "employee_4 = Employee(Name=\"Peter Carter\", Department=\"Administration\", JoinDate=date(2020, 4, 25))"
+        }
+    ],
+    "test_data_sqlite": "INSERT INTO Animal (Name, Species, BirthDate, HabitatId, ZookeeperId) VALUES\n('Lion A', 'Lion', '2015-06-03', 1, 1),\n('Tiger B', 'Tiger', '2014-08-01', 2, 2),\n('Panda C', 'Panda', '2016-03-15', 3, 3),\n('Elephant D', 'Elephant', '2013-01-22', 4, 4);\n\nINSERT INTO Zookeeper (Name, EmploymentDate, PhoneNumber) VALUES\n('John Doe', '2010-05-12', '123-456-7890'),\n('Jane Smith', '2012-07-19', '321-654-0987'),\n('Emily Evans', '2015-11-02', '213-546-8790'),\n('Michael Brown', '2017-04-06', '321-987-6543');\n\nINSERT INTO Habitat (Name, Type, Location) VALUES\n('Savannah', 'Outdoor', 'Zone A'),\n('Jungle', 'Indoor', 'Zone B'),\n('Arctic', 'Climate Controlled', 'Zone C'),\n('Wetlands', 'Outdoor', 'Zone D');\n\nINSERT INTO Feed (Name, Type) VALUES\n('Beef', 'Carnivore'),\n('Bamboo', 'Herbivore'),\n('Fruits', 'Omnivore'),\n('Grains', 'Herbivore');\n\nINSERT INTO FeedingSchedule (AnimalId, FeedId, Time) VALUES\n(1, 1, '2023-11-12 10:30'),\n(2, 2, '2023-11-12 14:00'),\n(3, 3, '2023-11-12 09:30'),\n(4, 4, '2023-11-13 11:45');\n\nINSERT INTO Veterinarian (Name, Specialty) VALUES\n('Dr. White', 'Exotic Animals'),\n('Dr. Green', 'Mammals'),\n('Dr. Blue', 'Birds'),\n('Dr. Black', 'Reptiles');\n\nINSERT INTO Visit (Date, AnimalId, VeterinarianId) VALUES\n('2023-11-10', 1, 1),\n('2023-11-11', 2, 2),\n('2023-11-12', 3, 3),\n('2023-11-13', 4, 4);\n\nINSERT INTO Ticket (VisitorName, PurchaseDate, ValidityStartDate, ValidityEndDate) VALUES\n('Visitor One', '2023-11-01', '2023-11-05', '2023-11-15'),\n('Visitor Two', '2023-11-02', '2023-11-06', '2023-11-15'),\n('Visitor Three', '2023-11-03', '2023-11-07', '2023-11-15'),\n('Visitor Four', '2023-11-04', '2023-11-08', '2023-11-15');\n\nINSERT INTO Visitor (Name, Age, TicketId) VALUES\n('Alice', 34, 1),\n('Bob', 45, 2),\n('Charlie', 29, 3),\n('David', 21, 4);\n\nINSERT INTO Exhibit (Name, Theme, OpenDate, HabitatId) VALUES\n('African Safari', 'Savannah Animals', '2023-05-01', 1),\n('Rainforest Adventure', 'Jungle Animals', '2023-06-12', 2),\n('Polar Plunge', 'Artic Animals', '2023-07-20', 3),\n('Wetland Wonders', 'Wetlands Animals', '2023-08-15', 4);\n\nINSERT INTO Sponsorship (CompanyName, Amount, AnimalId) VALUES\n('XYZ Corp', 5000.00, 1),\n('ABC Inc', 3000.00, 2),\n('DEF Ltd', 4500.00, 3),\n('GHI LLC', 6000.00, 4);\n\nINSERT INTO Employee (Name, Department, JoinDate) VALUES\n('William Anderson', 'Maintenance', '2015-03-14'),\n('Patricia Robinson', 'Security', '2017-06-21'),\n('Dorothy Martinez', 'Concessions', '2018-10-08'),\n('Peter Carter', 'Administration', '2020-04-25');",
+    "name": "ZooApplication"
+}

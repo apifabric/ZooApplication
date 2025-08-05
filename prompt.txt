@@ -1,0 +1,3 @@
+an application to run a major animal zoo in a large city
+.
+Create at least 12 tables (models)
